@@ -513,7 +513,7 @@ namespace Aspid.MVVM.Tests
             last.Initialize(new DisposableLookupModel());
             var views = new CallbackTestView[] { null, last };
 
-            Assert.Throws<NullReferenceException>(() => views.DeinitializeViews());
+            Assert.Throws<ArgumentNullException>(() => views.DeinitializeViews());
             Assert.That(last.ViewModel, Is.Null);
         }
 

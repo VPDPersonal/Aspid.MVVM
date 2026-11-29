@@ -43,6 +43,9 @@ namespace Aspid.MVVM
                         if (view == null)
                             throw new InvalidOperationException("An instantiated view was destroyed before initialization.");
                         
+                        if (viewModel.IsMissing())
+                            throw new ArgumentNullException(nameof(viewModel));
+
                         view.Initialize(viewModel);
                     }
 

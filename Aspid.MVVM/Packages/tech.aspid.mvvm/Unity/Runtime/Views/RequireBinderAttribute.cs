@@ -68,7 +68,7 @@ namespace Aspid.MVVM
             AssemblyQualifiedNames = new string[types.Length];
             for (var i = 0; i < types.Length; i++)
             {
-                AssemblyQualifiedNames[i] = types[i].AssemblyQualifiedName
+                AssemblyQualifiedNames[i] = types[i]?.AssemblyQualifiedName
                     ?? throw new ArgumentException("Each value type must have an assembly-qualified name.", nameof(types));
             }
         }

@@ -56,7 +56,7 @@ jobs:
           sparse-checkout: |
             scripts
             Aspid.MVVM/Packages/tech.aspid.mvvm
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: node scripts/check-package-files.mjs
@@ -79,7 +79,7 @@ jobs:
             Docs/i18n/ru/docusaurus-plugin-content-docs/current
             Docs/migration
             Docs/i18n/ru/docusaurus-plugin-content-docs-migration
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: node scripts/check-version.mjs
@@ -97,7 +97,7 @@ jobs:
           sparse-checkout: |
             .github/workflows
             scripts
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: node --test scripts/*.test.mjs
@@ -263,7 +263,7 @@ jobs:
           fetch-depth: 2
           filter: blob:none
           sparse-checkout: scripts
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - id: plan

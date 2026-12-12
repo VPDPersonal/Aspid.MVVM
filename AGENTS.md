@@ -6,14 +6,14 @@ When managing a PR, use this loop for every change, including docs and bot updat
 It supersedes Claude verdicts, path exemptions and merge defaults in `asp-pr` and local PR notes.
 If you are only reviewing a diff, do not start another review.
 
-1. Record the PR head SHA. Check for an automatic review from `chatgpt-codex-connector[bot]`.
-   If no review starts or completes for that SHA, request one with `@codex review`.
+1. Record the PR head SHA. Find the Codex Review Summary posted by `chatgpt-codex-connector[bot]`.
+   If no review is running or complete for that SHA, request one with `@codex review`.
    Watch for the result without sending duplicate requests.
 2. Check the review, inline threads and PR comments. Verify each finding, fix valid issues in scope,
    run relevant checks and push the fixes. Explain rejected findings and resolve only addressed threads.
    Escalate disputed or out-of-scope changes to the user.
-3. After any head change, including a rebase, repeat from step 1. Accept a clean result only for the current SHA.
-   For a result without a SHA, require a fresh bot response to a request made while that head stayed unchanged.
+3. After any head change, including a rebase, repeat from step 1. Match the Code Review row to the current head SHA.
+   Require a completed review with no outstanding findings. Check the actual threads as well as the summary.
    Silence, a pending reaction, an old thumbs-up or a quota error never counts as success.
    If review is unavailable or ambiguous, report the blocker and leave the PR open.
 4. Merge only with user authorization, a clean Codex result, resolved discussions and passing required checks.

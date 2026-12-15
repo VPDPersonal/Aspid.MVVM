@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const siteDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const unityDir = path.resolve(siteDir, '../Aspid.MVVM');
+const unityDir = path.resolve(siteDir, '..');
 const outDir = path.join(siteDir, 'docfx', 'projects');
 
 /** Assemblies that get an API reference page tree. */

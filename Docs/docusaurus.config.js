@@ -12,7 +12,7 @@ import {ACCENT_BOOT_SCRIPT} from './src/accents.js';
 import {INTRO_BOOT_SCRIPT} from './src/intro.js';
 
 const TITLE = 'Aspid.MVVM';
-const PACKAGE = '../Aspid.MVVM/Packages/tech.aspid.mvvm';
+const PACKAGE = '../Packages/tech.aspid.mvvm';
 const LOCALES = ['en', 'ru'];
 const REPO = 'https://github.com/VPDPersonal/Aspid.MVVM';
 const ASSET_STORE = 'https://assetstore.unity.com/packages/slug/298463';

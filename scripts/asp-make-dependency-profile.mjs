@@ -10,9 +10,8 @@ if (!destination || !profiles.includes(profile)) throw new Error(`Usage: node sc
 const output = resolve(destination);
 if (existsSync(output) && (reuse !== "--reuse" || !existsSync(resolve(output, "profile.json"))))
   throw new Error(`Destination already exists and is not an opted-in dependency profile: ${output}`);
-const dev = resolve(root, 'Aspid.MVVM');
-const manifest = JSON.parse(readFileSync(resolve(dev, 'Packages/manifest.json'))).dependencies;
-const lock = JSON.parse(readFileSync(resolve(dev, 'Packages/packages-lock.json'))).dependencies;
+const manifest = JSON.parse(readFileSync(resolve(root, 'Packages/manifest.json'))).dependencies;
+const lock = JSON.parse(readFileSync(resolve(root, 'Packages/packages-lock.json'))).dependencies;
 const dependencies = {};
 const allIntegrations = profile === 'all' || profile === 'without-fasttools';
 for (const module of modules)
@@ -25,10 +24,10 @@ for (const name of ['fasttools', 'collections']) {
   dependencies[id] = `${manifest[id].split('#')[0]}#${lock[id].hash}`;
 }
 for (const name of ['Assets/Editor', 'Packages', 'ProjectSettings']) mkdirSync(resolve(output, name), { recursive: true });
-cpSync(resolve(dev, 'Packages/tech.aspid.mvvm'), resolve(output, 'Packages/tech.aspid.mvvm'), { recursive: true });
+cpSync(resolve(root, 'Packages/tech.aspid.mvvm'), resolve(output, 'Packages/tech.aspid.mvvm'), { recursive: true });
 writeFileSync(resolve(output, 'ProjectSettings/ProjectVersion.txt'), process.env.UNITY_VERSION
   ? `m_EditorVersion: ${process.env.UNITY_VERSION}\n`
-  : readFileSync(resolve(dev, 'ProjectSettings/ProjectVersion.txt')));
+  : readFileSync(resolve(root, 'ProjectSettings/ProjectVersion.txt')));
 writeFileSync(resolve(output, 'Packages/manifest.json'), JSON.stringify({ dependencies }, null, 2) + '\n');
 cpSync(resolve(root, 'scripts/dependency-profile/AspDependencyProfile.cs'), resolve(output, 'Assets/Editor/AspDependencyProfile.cs'));
 const smoke = profile === 'without-fasttools' ? 'AspMissingFastToolsSmoke' : 'AspDependencySmoke';
@@ -40,9 +39,9 @@ if (reuse === '--reuse' && profile !== 'counter' && profile !== 'all') {
   rmSync(resolve(output, 'Assets/TextMesh Pro'), { recursive: true, force: true });
 }
 if (profile === 'counter' || allIntegrations) {
-  cpSync(resolve(dev, 'Packages/tech.aspid.mvvm/Samples~/01. Counter'), resolve(output, 'Assets/Samples/Counter'), { recursive: true });
+  cpSync(resolve(root, 'Packages/tech.aspid.mvvm/Samples~/01. Counter'), resolve(output, 'Assets/Samples/Counter'), { recursive: true });
   for (const folder of ['Fonts', 'Resources', 'Shaders'])
-    cpSync(resolve(dev, `Assets/TextMesh Pro/${folder}`), resolve(output, `Assets/TextMesh Pro/${folder}`), { recursive: true });
+    cpSync(resolve(root, `Assets/TextMesh Pro/${folder}`), resolve(output, `Assets/TextMesh Pro/${folder}`), { recursive: true });
 }
 writeFileSync(resolve(output, 'profile.json'), JSON.stringify({ profile, dependencies }, null, 2) + '\n');
 console.log(output);

@@ -11,7 +11,7 @@ import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 
 const script = fileURLToPath(new URL('check-package-files.mjs', import.meta.url));
 const inputs = fileURLToPath(new URL('unity-inputs.mjs', import.meta.url));
-const PACKAGE = 'Aspid.MVVM/Packages/tech.aspid.mvvm';
+const PACKAGE = 'Packages/tech.aspid.mvvm';
 
 const guid = (number) => number.toString(16).padStart(32, '0');
 const meta = (number, importer = '') => `fileFormatVersion: 2\nguid: ${guid(number)}\n${importer}`;

@@ -31,7 +31,7 @@
 
 1. Создайте чистый проект Unity 6000.0.53f1 или новее.
 2. Откройте **Window → Package Manager → + → Install package from disk**.
-3. Выберите `Aspid.MVVM/Packages/tech.aspid.mvvm/package.json` в рабочей копии исходников.
+3. Выберите `Packages/tech.aspid.mvvm/package.json` в рабочей копии исходников.
 
 Пакет появится в `Packages/tech.aspid.mvvm/`. Aspid.FastTools обязателен. До его установки runtime, Editor, samples и tests MVVM исключены из компиляции. После установки FastTools базовые сборки работают без Collections и UI-пакетов. Сохраняйте нужные вашему проекту модули Unity: биндер удалённого модуля недоступен до его повторной установки.
 

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const scripts = fileURLToPath(new URL('.', import.meta.url));
-const PACKAGE_JSON = 'Aspid.MVVM/Packages/tech.aspid.mvvm/package.json';
+const PACKAGE_JSON = 'Packages/tech.aspid.mvvm/package.json';
 const REPO = 'https://github.com/VPDPersonal/Aspid.MVVM';
 const CHANGELOGS = ['CHANGELOG.md', 'Docs/i18n/ru/CHANGELOG.md'];
 const FILES = [PACKAGE_JSON, 'README.md', ...CHANGELOGS];

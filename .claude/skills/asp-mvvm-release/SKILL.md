@@ -45,7 +45,7 @@ Do every step without questions. Stop at the first failure and report it.
 6. Start two `unity-verify` agents in the background, with EditMode tests and no filter:
    - a project from `scripts/make-unity-test-project.sh <scratchpad>/unity-min <minimum>`, where `<minimum>` is the
      first version of `UNITY_VERSIONS` in `.github/workflows/ci.yml`;
-   - the dev project `Aspid.MVVM/` of this checkout.
+   - the dev project at the root of this checkout.
 
    The `unity-verify` agent is user-level. Without it, run the batch command from the header of
    `scripts/make-unity-test-project.sh` for both projects, in the background.
@@ -56,7 +56,7 @@ Do every step without questions. Stop at the first failure and report it.
 7. Run the local checks of `.github/workflows/ci.yml`:
    - `node --test scripts/*.test.mjs` and `node scripts/check-package-files.mjs`;
    - the `dotnet-tests` jobs: `dotnet test <path> --nologo` for each `path` of its matrix;
-   - the `roslyn-dlls` job: `scripts/build-roslyn-dlls.sh`, then `git status --short -- Aspid.MVVM/Packages/tech.aspid.mvvm`.
+   - the `roslyn-dlls` job: `scripts/build-roslyn-dlls.sh`, then `git status --short -- Packages/tech.aspid.mvvm`.
 8. A DLL diff in step 7 means stale DLLs on `main`. Run `git checkout --` on the DLLs. Stop and report.
 9. Find the old version in prose:
    `git grep -n -F '<old>' -- . ':!CHANGELOG.md' ':!Docs/i18n/ru/CHANGELOG.md' ':!scripts/'`.

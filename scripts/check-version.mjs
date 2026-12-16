@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 
-const PACKAGE_JSON = 'Aspid.MVVM/Packages/tech.aspid.mvvm/package.json';
+const PACKAGE_JSON = 'Packages/tech.aspid.mvvm/package.json';
 const FILES = ['README.md'];
 
 const version = JSON.parse(readFileSync(PACKAGE_JSON, 'utf8')).version ?? '';

@@ -20,7 +20,7 @@ permissions:
   contents: write
 
 env:
-  PACKAGE_PATH: Aspid.MVVM/Packages/tech.aspid.mvvm
+  PACKAGE_PATH: Packages/tech.aspid.mvvm
   # The English CHANGELOG is canonical at the repository root (so it surfaces on the GitHub landing page); the Russian
   # one lives on the docs site only (Docs/i18n/ru/CHANGELOG.md). The English one is copied into the package at publish
   # time, see the "Bundle the changelog into the package" step. The migration guides live on

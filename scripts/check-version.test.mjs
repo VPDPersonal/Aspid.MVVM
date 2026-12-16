@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 
 const script = fileURLToPath(new URL('check-version.mjs', import.meta.url));
-const PACKAGE_JSON = 'Aspid.MVVM/Packages/tech.aspid.mvvm/package.json';
+const PACKAGE_JSON = 'Packages/tech.aspid.mvvm/package.json';
 const URL_BASE = 'https://github.com/VPDPersonal/Aspid.MVVM.git';
 
 const readme = (channel, pin) => [

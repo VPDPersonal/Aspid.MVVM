@@ -19,8 +19,27 @@ teams to scale projects without descending into chaos.
 ---
 
 ## Source Code
-### \[[Aspid.MVVM](https://github.com/VPDPersonal/Aspid.MVVM/tree/main)\] \[[Aspid.MVVM.Generators](https://github.com/VPDPersonal/Aspid.MVVM/tree/main/Aspid.MVVM.Roslyn/Aspid.MVVM.Generators)\]
-### \[[Aspid.MVVM.Unity.Generators](https://github.com/VPDPersonal/Aspid.MVVM/tree/main/Aspid.MVVM.Roslyn/Aspid.MVVM.Unity.Generators)\] \[[Aspid.MVVM.Analyzers](https://github.com/VPDPersonal/Aspid.MVVM/tree/main/Aspid.MVVM.Roslyn/Aspid.MVVM.Analyzers)\]
+### \[[Aspid.MVVM](https://github.com/VPDPersonal/Aspid.MVVM/tree/main)\] \[[Aspid.MVVM.Generators](https://github.com/VPDPersonal/Aspid.MVVM/tree/main/Roslyn/Aspid.MVVM.Generators)\]
+### \[[Aspid.MVVM.Unity.Generators](https://github.com/VPDPersonal/Aspid.MVVM/tree/main/Roslyn/Aspid.MVVM.Unity.Generators)\] \[[Aspid.MVVM.Analyzers](https://github.com/VPDPersonal/Aspid.MVVM/tree/main/Roslyn/Aspid.MVVM.Analyzers)\]
+
+### Working on the repository
+
+Install the Unity version in [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt) and
+[.NET SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 10.0.300 or a later 10.0.3xx patch.
+CI builds the shipped DLLs with 10.0.300. These tools are for contributors working on the full checkout.
+
+Open the repository root in Unity and select your IDE in **Preferences → External Tools**.
+Use **Assets → Open C# Project** to open the generated solution.
+Unity includes the generators, analyzers and tests listed in [the Roslyn solution](Roslyn/Aspid.MVVM.Roslyn.slnx).
+
+| IDE | Setup |
+| --- | --- |
+| Rider | Unity generates a local `.sln.DotSettings` to select a compatible SDK. Personal overrides take precedence. |
+| Visual Studio 2026 | Install the **Game development with Unity** workload. |
+| VS Code | Install Microsoft's **Unity** extension, which includes C# Dev Kit. |
+
+For a custom SDK location, set `DOTNET_ROOT` before launching Unity Hub.
+If package restore is disabled in your IDE, run `dotnet restore Roslyn/Aspid.MVVM.Roslyn.slnx` from the repository root.
 
 ---
 
@@ -47,7 +66,7 @@ The release workflow publishes a branch containing only the package contents at 
 query is needed.
 
 The unreleased 1.1 source requires Aspid.FastTools. Without it, MVVM assemblies are excluded from compilation. Use
-**Install package from disk** with `Aspid.MVVM/Packages/tech.aspid.mvvm/package.json` to test it
+**Install package from disk** with `Packages/tech.aspid.mvvm/package.json` to test it
 on Unity **6000.0.53f1** or newer. Published preview tags retain their original dependency requirements.
 
 Install the required FastTools package first: `https://github.com/VPDPersonal/Aspid.FastTools.git#upm-preview/1.0.0-rc.9`.

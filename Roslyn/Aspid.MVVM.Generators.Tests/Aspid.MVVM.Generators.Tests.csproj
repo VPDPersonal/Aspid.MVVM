@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
 
         <IsPackable>false</IsPackable>
@@ -9,10 +9,6 @@
         <RootNamespace>MVVMGenerators.Tests</RootNamespace>
 
         <LangVersion>13</LangVersion>
-
-        <!-- Тестовый хост net9.0 запускается на машине, где установлен только рантайм 10:
-             без roll-forward `dotnet test` падает ещё до первого теста. -->
-        <RollForward>LatestMajor</RollForward>
     </PropertyGroup>
 
     <ItemGroup>
@@ -30,8 +26,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Include="../../Aspid.MVVM/Packages/tech.aspid.mvvm/Source/Commands/RelayCommand.cs" LogicalName="Aspid.Tests.RelayCommand.cs" />
-        <EmbeddedResource Include="../../Aspid.MVVM/Packages/tech.aspid.mvvm/Source/Commands/IRelayCommand.cs" LogicalName="Aspid.Tests.IRelayCommand.cs" />
+        <EmbeddedResource Include="../../Packages/tech.aspid.mvvm/Source/Commands/RelayCommand.cs" LogicalName="Aspid.Tests.RelayCommand.cs" />
+        <EmbeddedResource Include="../../Packages/tech.aspid.mvvm/Source/Commands/IRelayCommand.cs" LogicalName="Aspid.Tests.IRelayCommand.cs" />
     </ItemGroup>
 
 </Project>

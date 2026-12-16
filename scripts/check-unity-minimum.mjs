@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 
-const PACKAGE_JSON = 'Aspid.MVVM/Packages/tech.aspid.mvvm/package.json';
+const PACKAGE_JSON = 'Packages/tech.aspid.mvvm/package.json';
 // Files that name the minimum in prose. The CHANGELOGs are not here: their old sections keep the old minimum. Nor are the
 // older migration guides: only the newest one (and its translation) names the current minimum.
 export const MENTIONS = [

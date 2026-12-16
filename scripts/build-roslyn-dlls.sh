@@ -11,13 +11,13 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PACKAGE="$ROOT/Aspid.MVVM/Packages/tech.aspid.mvvm"
+PACKAGE="$ROOT/Packages/tech.aspid.mvvm"
 
 # <project directory>:<destination folder in the package>
 DLLS=(
-  "Aspid.MVVM.Roslyn/Aspid.MVVM.Generators:."
-  "Aspid.MVVM.Roslyn/Aspid.MVVM.Analyzers:."
-  "Aspid.MVVM.Roslyn/Aspid.MVVM.Unity.Generators:Unity"
+  "Roslyn/Aspid.MVVM.Generators:."
+  "Roslyn/Aspid.MVVM.Analyzers:."
+  "Roslyn/Aspid.MVVM.Unity.Generators:Unity"
 )
 
 cd "$ROOT"

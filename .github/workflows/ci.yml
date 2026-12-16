@@ -55,7 +55,7 @@ jobs:
         with:
           sparse-checkout: |
             scripts
-            Aspid.MVVM/Packages/tech.aspid.mvvm
+            Packages/tech.aspid.mvvm
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
@@ -74,7 +74,7 @@ jobs:
             .claude/skills
             .github/workflows
             scripts
-            Aspid.MVVM/Packages/tech.aspid.mvvm
+            Packages/tech.aspid.mvvm
             Docs/docs
             Docs/i18n/ru/docusaurus-plugin-content-docs/current
             Docs/migration
@@ -116,8 +116,8 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             scripts
-            Aspid.MVVM.Roslyn
-            Aspid.MVVM/Packages/tech.aspid.mvvm
+            Roslyn
+            Packages/tech.aspid.mvvm
       # Skips the rest when nothing the job reads changed: the folders of its sparse checkout, global.json,
       # Directory.Build.props and this workflow. The base is the one of the Unity
       # plan job: for a PR the main it merges into, for a push to main the previous commit. A release and a manual run
@@ -160,14 +160,14 @@ jobs:
       - name: Rebuild the three DLLs in Release
         if: steps.changes.outputs.run == 'true'
         run: |
-          rm -f Aspid.MVVM/Packages/tech.aspid.mvvm/Aspid.MVVM.Generators.dll \
-            Aspid.MVVM/Packages/tech.aspid.mvvm/Aspid.MVVM.Analyzers.dll \
-            Aspid.MVVM/Packages/tech.aspid.mvvm/Unity/Aspid.MVVM.Unity.Generators.dll
+          rm -f Packages/tech.aspid.mvvm/Aspid.MVVM.Generators.dll \
+            Packages/tech.aspid.mvvm/Aspid.MVVM.Analyzers.dll \
+            Packages/tech.aspid.mvvm/Unity/Aspid.MVVM.Unity.Generators.dll
           scripts/build-roslyn-dlls.sh
       - name: Compare with the committed DLLs
         if: steps.changes.outputs.run == 'true'
         run: |
-          if ! git diff --exit-code --stat -- 'Aspid.MVVM/Packages/tech.aspid.mvvm/*.dll'; then
+          if ! git diff --exit-code --stat -- 'Packages/tech.aspid.mvvm/*.dll'; then
             echo "::error::A committed Roslyn DLL differs from a Release build of its sources. Run scripts/build-roslyn-dlls.sh with the SDK of global.json, then commit the DLLs."
             exit 1
           fi
@@ -181,11 +181,13 @@ jobs:
       matrix:
         include:
           - name: Generators
-            path: Aspid.MVVM.Roslyn/Aspid.MVVM.Generators.Tests
+            path: Roslyn/Aspid.MVVM.Generators.Tests
           - name: Analyzers
-            path: Aspid.MVVM.Roslyn/Aspid.MVVM.Analyzers.Tests
+            path: Roslyn/Aspid.MVVM.Analyzers.Tests
           - name: Unity generators
-            path: Aspid.MVVM.Roslyn/Aspid.MVVM.Unity.Generators.Tests
+            path: Roslyn/Aspid.MVVM.Unity.Generators.Tests
+          - name: IDE integration
+            path: scripts/Ide.Tests
     steps:
       # Only what the solutions read.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -193,21 +195,21 @@ jobs:
           fetch-depth: 2
           filter: blob:none
           sparse-checkout: |
-            Aspid.MVVM.Roslyn
-            Aspid.MVVM/Packages/tech.aspid.mvvm/Source/Commands
-            Aspid.MVVM/Packages/tech.aspid.mvvm/Unity/Runtime/Binders/Generation
+            Roslyn
+            Assets/Editor
+            scripts/Ide.Tests
+            Packages/tech.aspid.mvvm/Source/Commands
+            Packages/tech.aspid.mvvm/Unity/Runtime/Binders/Generation
       # The changes step of the roslyn-dlls job.
       - *changes
 
-      # The test projects target net9.0; the SDK pinned in global.json builds them, the 9.0 runtime (installed via the
-      # 9.0.x SDK) runs them. A folder of its own, as in the roslyn-dlls job.
+      # Use the same isolated .NET 10 SDK for compilation and the test host.
       - if: steps.changes.outputs.run == 'true'
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
           global-json-file: global.json
-          dotnet-version: 9.0.x
 
       - name: Run ${{ matrix.name }} tests
         if: steps.changes.outputs.run == 'true'
@@ -300,10 +302,13 @@ jobs:
             fi
           fi
 
-          # No digest when the script fails (ci.yml without the unity-tests job, a moved package): nothing is skipped.
-          digests="$(node scripts/unity-inputs.mjs HEAD ${base:+"$base"})" || digests=""
-          digest="$(sed -n 1p <<<"$digests")"
-          base_digest="$(sed -n 2p <<<"$digests")"
+          # A base commit may predate the current layout. It cannot skip a run by comparison, but the tested
+          # commit can still record a digest for subsequent runs.
+          digest="$(node scripts/unity-inputs.mjs HEAD)" || digest=""
+          base_digest=""
+          if [ -n "$base" ]; then
+            base_digest="$(node scripts/unity-inputs.mjs "$base" 2>/dev/null)" || base_digest=""
+          fi
           [ -z "$digest" ] || echo "passed-artifact=unity-passed-$digest-$tested" >> "$GITHUB_OUTPUT"
 
           # A pass on every version also holds for a quick run. Another attempt of this run does not count: a rerun
@@ -373,8 +378,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: |
-            Aspid.MVVM/Packages
-            Aspid.MVVM/Assets/TextMesh Pro
+            Packages
+            Assets/TextMesh Pro
             scripts
 
       - name: Create the test project

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const manifestPath = path.join(root, 'Docs/docfx/api-manifest.json');
-const packagePath = 'Aspid.MVVM/Packages/tech.aspid.mvvm';
+const packagePath = 'Packages/tech.aspid.mvvm';
 
 export function digestFiles(directory, select) {
   const entries = {};
@@ -30,7 +30,7 @@ export function apiSnapshot() {
     `${packagePath}/Aspid.MVVM.Generators.dll`, `${packagePath}/Unity/Aspid.MVVM.Unity.Generators.dll`,
     'Directory.Build.props', 'global.json', 'Docs/docfx/docfx.json', 'Docs/scripts/docfx-projects.mjs', 'Docs/scripts/docfx-postprocess.mjs',
     'Docs/scripts/api-freshness.mjs', 'Docs/scripts/generate-api.mjs',
-    'Aspid.MVVM/Packages/manifest.json', 'Aspid.MVVM/Packages/packages-lock.json',
+    'Packages/manifest.json', 'Packages/packages-lock.json',
   ];
   for (const file of paths)
     inputs[file] = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex');

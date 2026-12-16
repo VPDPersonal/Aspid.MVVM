@@ -184,7 +184,7 @@ const docId = (href) => href.replace(/\.md$/, '');
 
 // ---- StarterKit: folder-based grouping -----------------------------------------------------------
 
-const starterKitDir = path.resolve(siteDir, '../Aspid.MVVM/Packages/tech.aspid.mvvm/StarterKit/Runtime');
+const starterKitDir = path.resolve(siteDir, '../Packages/tech.aspid.mvvm/StarterKit/Runtime');
 
 /** Type name → folder segments under StarterKit/Runtime, from the declarations in the sources. */
 function indexStarterKit(dir, segments = [], index = new Map()) {

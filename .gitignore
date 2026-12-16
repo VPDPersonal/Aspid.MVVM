@@ -1,6 +1,3 @@
-# Rules for the whole repository. The Unity project (Aspid.MVVM/) and the docs site (Docs/) keep their own
-# .gitignore next to them.
-
 # OS
 .DS_Store
 ._*
@@ -20,9 +17,63 @@ Desktop.ini
 # AI agents: personal settings and the worktrees Claude Code creates inside the repo
 .claude/settings.local.json
 .claude/worktrees/
+.claude/skills/unity-cli/
 
 # .NET build output of the Roslyn projects
 [Bb]in/
 [Oo]bj/
 [Tt]est[Rr]esults/
 *.binlog
+
+# Folders the Editor creates and rebuilds
+/[Ll]ibrary/
+/[Tt]emp/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# Memory Profiler captures can get large and may hold sensitive data
+/[Mm]emoryCaptures/
+
+# Recorder output can get large
+/[Rr]ecordings/
+
+# Solution and project files Unity regenerates for the IDE
+/*.csproj
+/*.sln
+/*.slnx
+/*.sln.DotSettings
+/Assets/**/*.csproj
+*.tmp
+.vsconfig
+
+# Debug symbols
+*.pdb
+*.pdb.meta
+
+# Crash reports
+sysinfo.txt
+mono_crash.*
+
+# Builds and exported packages
+*.apk
+*.aab
+*.app
+*.unitypackage
+*.unitypackage.meta
+
+# Scenes the Test Runner leaves behind when a PlayMode run is interrupted
+/[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Addressables content builds (com.unity.localization depends on Addressables)
+/[Ss]erver[Dd]ata/
+/[Aa]ssets/[Ss]treamingAssets/aa*
+/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+
+# Samples installed from the package into the project are not part of the repo
+/[Aa]ssets/Samples/
+/[Aa]ssets/Samples.meta
+
+# Auto-generated Project Auditor settings. Default values only, dev-project-local.
+/[Pp]roject[Ss]ettings/ProjectAuditorSettings.asset

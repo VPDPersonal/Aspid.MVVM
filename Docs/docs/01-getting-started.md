@@ -26,7 +26,7 @@ The optional-dependency layout below describes the unreleased 1.1 source. Older 
 
 1. Create a clean Unity project with Unity 6000.0.53f1 or newer.
 2. In **Window → Package Manager**, choose **+ → Install package from disk**.
-3. Select `Aspid.MVVM/Packages/tech.aspid.mvvm/package.json` in your source checkout.
+3. Select `Packages/tech.aspid.mvvm/package.json` in your source checkout.
 
 The installed package is `Packages/tech.aspid.mvvm/`. Aspid.FastTools is required. Until it is installed, MVVM runtime, Editor, sample and test assemblies are excluded from compilation. With FastTools installed, the base assemblies work without Collections or UI packages. Keep your existing Unity module configuration; a binder for a removed module is unavailable until that module is installed again.
 

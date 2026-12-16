@@ -13,9 +13,9 @@ near-white fields stay white.
 
 ## Re-recording
 
-1. Make a throwaway Unity project: a copy of `Aspid.MVVM/` with a `cp -c` clone of a warm `Library/` (Unity 6000.6),
-   and the `Samples~` folders copied with their `.meta` files into `Assets/Samples/`. Never use the project the user
-   has open.
+1. Make a throwaway Unity project: copy the root `Assets/`, `Packages/` and `ProjectSettings/` directories,
+   clone a warm `Library/` with `cp -c` (Unity 6000.6), and copy the `Samples~` folders and their `.meta` files into
+   `Assets/Samples/`. Use a separate checkout from any open project.
 2. Start a hidden batch-mode Editor on it with the `asp-unity-capture` skill (`editor.sh open <project>`).
 3. `CAPTURE_PROJECT=<project> sh all.sh [slug…]` records every sample of `all.txt` in both themes into
    `<project>/Temp/rec/<slug>-<dark|light>/` (`rec.sh` opens the scene with `open.cs`, enters Play Mode and runs the

@@ -27,7 +27,7 @@ for f in CHANGELOG.md Docs/i18n/ru/CHANGELOG.md; do
     $notes = 1 if $on && /\S/ && !/^#/; END { exit !$notes }' "$f" ||
     { echo "$f: no \"## [Unreleased]\" or \"## [$NEW] — Unreleased\" heading with notes to release as $NEW, and no dated \"## [$NEW] — YYYY-MM-DD\" section" >&2; exit 1; }
 done
-PKG=Aspid.MVVM/Packages/tech.aspid.mvvm
+PKG=Packages/tech.aspid.mvvm
 OLD=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' "$PKG/package.json")
 [ -n "$OLD" ] || { echo "package.json version not found" >&2; exit 1; }
 case "$NEW" in

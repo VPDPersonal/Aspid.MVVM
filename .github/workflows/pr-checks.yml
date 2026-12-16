@@ -41,7 +41,7 @@ jobs:
               // repository
               'project', 'site', 'api', 'changelog', 'release', 'ci', 'github', 'skills', 'claude', 'deps',
             ];
-            const PKG = 'Aspid.MVVM/Packages/tech.aspid.mvvm/';
+            const PKG = 'Packages/tech.aspid.mvvm/';
             const AREAS = [
               'area: runtime', 'area: editor', 'area: samples', 'area: docs', 'area: ci', 'area: generator',
               'area: analyzer', 'area: claude',
@@ -56,8 +56,8 @@ jobs:
                 if (/Generators\.dll(\.meta)?$/.test(path)) areas.push('area: generator');
                 if (/Analyzers\.dll(\.meta)?$/.test(path)) areas.push('area: analyzer');
               }
-              if (file.startsWith('Aspid.MVVM.Roslyn/')) {
-                const analyzer = file.startsWith('Aspid.MVVM.Roslyn/Aspid.MVVM.Analyzers/') || file.startsWith('Aspid.MVVM.Roslyn/Aspid.MVVM.Analyzers.Tests/');
+              if (file.startsWith('Roslyn/')) {
+                const analyzer = file.startsWith('Roslyn/Aspid.MVVM.Analyzers/') || file.startsWith('Roslyn/Aspid.MVVM.Analyzers.Tests/');
                 areas.push(analyzer ? 'area: analyzer' : 'area: generator');
               }
               if (file.startsWith('Docs/') || /^[^/]+\.md$/.test(file)) areas.push('area: docs');
@@ -122,7 +122,7 @@ jobs:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const PKG = 'Aspid.MVVM/Packages/tech.aspid.mvvm/';
+            const PKG = 'Packages/tech.aspid.mvvm/';
             const pr = context.payload.pull_request;
             if (pr.labels.some(l => l.name === 'needs-changelog')) return core.info('`needs-changelog` label set.');
 
